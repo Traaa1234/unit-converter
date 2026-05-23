@@ -4,11 +4,11 @@ Imperial ↔ metric, with visual memory aids.
 
 A single-page Next.js converter that doesn't just spit out a number — every
 category gets a visualization designed to help you build intuition for the
-conversion. Phase 1 ships with a fully tested conversion library covering
-all 15 user-visible categories and a polished reference visualization for
-Temperature. The remaining 14 categories convert correctly through a
-placeholder viz while their dedicated visualizations are added in later
-phases.
+conversion. Phase 1 shipped the conversion library, the UI shell, and the
+Temperature reference visualization. Phase 2 added a dedicated visualization
+for every remaining category, grouped into seven reusable families. All 15
+user-visible tabs now ship a polished, animated viz on top of the same
+tested math.
 
 ## Quickstart
 
@@ -136,12 +136,27 @@ stability for every linear/formula category, lookup interpolation
 spot-checks, and a registry sanity sweep that proves every category has
 at least two units and an identity conversion.
 
-## Out of scope for Phase 1
+## Visualization families (Phase 2)
 
-- Dedicated visualizations for the remaining 14 categories (length →
-  bar with reference overlay, weight → sized circles, volume → animated
-  beaker, etc.) — math is already tested; only the SVG layer needs to be
-  added.
+Every non-Temperature category routes through a per-family component.
+Each family shares the `VizFrame` contract — same palette, same a11y
+shape, same `{ value, fromUnit, toUnit }` props — so adding a new
+category to a family is a tick-list and reference-array change, not new
+plumbing.
+
+| Family | Categories | Highlights |
+|---|---|---|
+| Thermometer | temperature | Dual mercury columns, 4 anchor reference lines (freezing/room/body/boiling) |
+| Ruler | shoes (×3) · shirts · pants | Three rails (US/EU/UK) for shoes; alpha-size pills (XS/S/M/L/XL) for shirts |
+| Dial | speed · pressure · tire_pressure | Half-circle gauge, dual concentric scales, anchor markers (1 atm, 60 mph, 32 psi) |
+| Oven | cooking_temp | Full 270° dial, three rails (°F / °C / gas mark), "baking default" flag at 350 °F |
+| Sized-shape | weight · area · energy · power | Log-scale circle/square, "≈ a [reference]" annotation, reference axis below |
+| Beaker | volume_liquid · volume_cooking | Liquid-filled glass, clipPath meniscus, reference lines (shot, soda can, water bottle, 1 L, US gal) |
+| Bar+reference | length · fuel_economy | Length: adaptive visualMax with paperclip→marathon refs; fuel: inverted pair w/ $-per-100-mi callout |
+| Silhouette + BMI | body_measurements | Anatomically-proportioned silhouette, dual ft′/cm rulers, BMI sub-panel with banded gauge |
+
+## Out of scope for Phases 1 & 2
+
 - Quiz mode, voice input, PNG export, PWA install.
 - Live Vercel deployment (the app *builds* deployable, but no live
   deploy step ran).
@@ -162,8 +177,17 @@ components/
   ui/                   # shadcn-style Button / Input / Select
   visualizations/
     VizFrame.tsx        # shared <svg viewBox> + a11y title/desc
-    TemperatureViz.tsx  # the Phase-1 reference visualization
-    Placeholder.tsx     # numeric-only viz for not-yet-built categories
+    VisualizationRouter.tsx  # picks the right viz per category
+    TemperatureViz.tsx       # Phase 1 reference — dual thermometer
+    RulerViz.tsx             # Phase 2 — shoes / shirts / pants
+    DialViz.tsx              # Phase 2 — speed / pressure / tire_pressure
+    OvenViz.tsx              # Phase 2 — cooking_temp
+    SizedShapeViz.tsx        # Phase 2 — weight / area / energy / power
+    BeakerViz.tsx            # Phase 2 — volume_liquid / volume_cooking
+    LengthViz.tsx            # Phase 2 — length
+    FuelEconomyViz.tsx       # Phase 2 — fuel_economy
+    BodyMeasurementsViz.tsx  # Phase 2 — height silhouette + BMI panel
+    Placeholder.tsx          # numeric-only fallback (no longer routed to)
 lib/
   conversions.ts        # all factors + convert() + computeBMI
   conversions.test.ts   # Vitest, 86 cases
