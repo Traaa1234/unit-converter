@@ -4,6 +4,7 @@ import { TemperatureViz } from "./TemperatureViz";
 import { RulerViz } from "./RulerViz";
 import { DialViz } from "./DialViz";
 import { OvenViz } from "./OvenViz";
+import { SizedShapeViz } from "./SizedShapeViz";
 import { PlaceholderViz } from "./Placeholder";
 import type { CategoryId } from "@/lib/conversions";
 
@@ -55,6 +56,17 @@ export function VisualizationRouter(props: Props) {
 
   if (categoryId === "cooking_temp") {
     return <OvenViz value={value} fromUnit={fromUnit} toUnit={toUnit} />;
+  }
+
+  if (
+    categoryId === "weight" ||
+    categoryId === "area" ||
+    categoryId === "energy" ||
+    categoryId === "power"
+  ) {
+    return (
+      <SizedShapeViz value={value} fromUnit={fromUnit} toUnit={toUnit} categoryId={categoryId} />
+    );
   }
 
   return (
