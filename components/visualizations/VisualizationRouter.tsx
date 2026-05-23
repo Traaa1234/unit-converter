@@ -2,6 +2,7 @@
 
 import { TemperatureViz } from "./TemperatureViz";
 import { RulerViz } from "./RulerViz";
+import { DialViz } from "./DialViz";
 import { PlaceholderViz } from "./Placeholder";
 import type { CategoryId } from "@/lib/conversions";
 
@@ -42,6 +43,12 @@ export function VisualizationRouter(props: Props) {
         toUnit={toUnit}
         categoryId={categoryId}
       />
+    );
+  }
+
+  if (categoryId === "speed" || categoryId === "pressure" || categoryId === "tire_pressure") {
+    return (
+      <DialViz value={value} fromUnit={fromUnit} toUnit={toUnit} categoryId={categoryId} />
     );
   }
 
