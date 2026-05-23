@@ -6,6 +6,8 @@ import { DialViz } from "./DialViz";
 import { OvenViz } from "./OvenViz";
 import { SizedShapeViz } from "./SizedShapeViz";
 import { BeakerViz } from "./BeakerViz";
+import { LengthViz } from "./LengthViz";
+import { FuelEconomyViz } from "./FuelEconomyViz";
 import { PlaceholderViz } from "./Placeholder";
 import type { CategoryId } from "@/lib/conversions";
 
@@ -74,6 +76,14 @@ export function VisualizationRouter(props: Props) {
     return (
       <BeakerViz value={value} fromUnit={fromUnit} toUnit={toUnit} categoryId={categoryId} />
     );
+  }
+
+  if (categoryId === "length") {
+    return <LengthViz value={value} fromUnit={fromUnit} toUnit={toUnit} />;
+  }
+
+  if (categoryId === "fuel_economy") {
+    return <FuelEconomyViz value={value} fromUnit={fromUnit} toUnit={toUnit} />;
   }
 
   return (
