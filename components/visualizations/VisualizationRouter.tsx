@@ -1,0 +1,59 @@
+"use client";
+
+import { TemperatureViz } from "./TemperatureViz";
+import { RulerViz } from "./RulerViz";
+import { PlaceholderViz } from "./Placeholder";
+import type { CategoryId } from "@/lib/conversions";
+
+type Props = {
+  categoryId: CategoryId;
+  categoryLabel: string;
+  value: number;
+  result: number;
+  fromUnit: string;
+  fromSymbol: string;
+  toUnit: string;
+  toSymbol: string;
+};
+
+/**
+ * Dispatches a (value, fromUnit, toUnit) tuple to the right visualization for
+ * the active category. Falls back to the numeric placeholder for categories
+ * whose dedicated viz isn't built yet.
+ */
+export function VisualizationRouter(props: Props) {
+  const { categoryId, value, fromUnit, toUnit } = props;
+
+  if (categoryId === "temperature") {
+    return <TemperatureViz value={value} fromUnit={fromUnit} toUnit={toUnit} />;
+  }
+
+  if (
+    categoryId === "shoes_men" ||
+    categoryId === "shoes_women" ||
+    categoryId === "shoes_kids" ||
+    categoryId === "shirts" ||
+    categoryId === "pants_waist"
+  ) {
+    return (
+      <RulerViz
+        value={value}
+        fromUnit={fromUnit}
+        toUnit={toUnit}
+        categoryId={categoryId}
+      />
+    );
+  }
+
+  return (
+    <PlaceholderViz
+      value={value}
+      result={props.result}
+      fromUnit={fromUnit}
+      fromSymbol={props.fromSymbol}
+      toUnit={toUnit}
+      toSymbol={props.toSymbol}
+      categoryLabel={props.categoryLabel}
+    />
+  );
+}
