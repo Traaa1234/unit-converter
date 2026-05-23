@@ -66,7 +66,9 @@ export function ConverterApp() {
           </div>
           <ThemeToggle />
         </div>
-        <div className="container">
+        {/* Horizontal-scroll tabs for narrow screens. Hidden on lg+ where the
+            left sidebar takes over. */}
+        <div className="container lg:hidden">
           <CategoryTabs
             active={state.uiCategoryId}
             onChange={(id) => setState(defaultStateFor(id))}
@@ -74,8 +76,20 @@ export function ConverterApp() {
         </div>
       </header>
 
-      <div className="container grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <section aria-label={`${uiCategory.label} converter`} className="space-y-4">
+      <div className="container grid gap-6 py-6 lg:grid-cols-[200px_minmax(0,1fr)_320px]">
+        {/* Vertical sidebar on lg+ */}
+        <aside className="hidden lg:block lg:sticky lg:top-4 lg:self-start" aria-label="Categories">
+          <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2 px-1">
+            Categories
+          </div>
+          <CategoryTabs
+            active={state.uiCategoryId}
+            onChange={(id) => setState(defaultStateFor(id))}
+            orientation="vertical"
+          />
+        </aside>
+
+        <section aria-label={`${uiCategory.label} converter`} className="space-y-4 min-w-0">
           <ConverterPanel
             key={state.uiCategoryId}
             ref={panelRef}
