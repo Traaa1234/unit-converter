@@ -3,6 +3,7 @@
 import { TemperatureViz } from "./TemperatureViz";
 import { RulerViz } from "./RulerViz";
 import { DialViz } from "./DialViz";
+import { OvenViz } from "./OvenViz";
 import { PlaceholderViz } from "./Placeholder";
 import type { CategoryId } from "@/lib/conversions";
 
@@ -50,6 +51,10 @@ export function VisualizationRouter(props: Props) {
     return (
       <DialViz value={value} fromUnit={fromUnit} toUnit={toUnit} categoryId={categoryId} />
     );
+  }
+
+  if (categoryId === "cooking_temp") {
+    return <OvenViz value={value} fromUnit={fromUnit} toUnit={toUnit} />;
   }
 
   return (
