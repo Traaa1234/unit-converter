@@ -7,8 +7,14 @@ import { CategoryTabs } from "@/components/CategoryTabs";
 import { ConverterPanel, type ConverterPanelHandle } from "@/components/ConverterPanel";
 import { QuickReference } from "@/components/QuickReference";
 import { MemoryTip } from "@/components/MemoryTip";
+import { HistoryPanel } from "@/components/HistoryPanel";
 import { decodeState, encodeState, defaultStateFor } from "@/lib/url-state";
-import { addHistoryEntry } from "@/lib/history";
+import {
+  addHistoryEntry,
+  clearHistory,
+  getHistory,
+  type HistoryEntry,
+} from "@/lib/history";
 import { getUiCategory, uiCategories, type QuickRefChip } from "@/lib/categories";
 
 export function ConverterApp() {
@@ -17,7 +23,13 @@ export function ConverterApp() {
   const searchParams = useSearchParams();
 
   const [state, setState] = React.useState(() => decodeState(searchParams.toString()));
+  const [history, setHistory] = React.useState<HistoryEntry[]>([]);
   const panelRef = React.useRef<ConverterPanelHandle>(null);
+
+  // Pull history out of localStorage after mount (SSR-safe).
+  React.useEffect(() => {
+    setHistory(getHistory());
+  }, []);
 
   const uiCategory = getUiCategory(state.uiCategoryId);
 
@@ -88,7 +100,7 @@ export function ConverterApp() {
                 Number.isFinite(numeric) &&
                 Number.isFinite(snapshot.result)
               ) {
-                addHistoryEntry({
+                const updated = addHistoryEntry({
                   uiCategoryId: state.uiCategoryId,
                   subtype: snapshot.subtype,
                   fromUnit: snapshot.fromUnit,
@@ -96,7 +108,24 @@ export function ConverterApp() {
                   value: numeric,
                   result: snapshot.result,
                 });
+                setHistory(updated);
               }
+            }}
+          />
+          <HistoryPanel
+            entries={history}
+            onApply={(entry) => {
+              setState({
+                uiCategoryId: entry.uiCategoryId,
+                subtype: entry.subtype,
+                fromUnit: entry.fromUnit,
+                toUnit: entry.toUnit,
+                value: String(entry.value),
+              });
+            }}
+            onClear={() => {
+              clearHistory();
+              setHistory([]);
             }}
           />
         </section>
