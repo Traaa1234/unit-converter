@@ -20,6 +20,7 @@ import {
 import { formatValue, parseUserNumber } from "@/lib/format";
 import type { QuickRefChip, UiCategory } from "@/lib/categories";
 import { PlaceholderViz } from "@/components/visualizations/Placeholder";
+import { TemperatureViz } from "@/components/visualizations/TemperatureViz";
 
 export type ConverterPanelHandle = {
   /** Programmatically apply a quick-reference chip. */
@@ -248,15 +249,23 @@ export const ConverterPanel = React.forwardRef<ConverterPanelHandle, Props>(func
       </div>
 
       <div className="mt-2">
-        <PlaceholderViz
-          value={parseUserNumber(leftText) ?? NaN}
-          result={numericResult}
-          fromUnit={fromUnit}
-          fromSymbol={fromMeta?.symbol ?? fromUnit}
-          toUnit={toUnit}
-          toSymbol={toMeta?.symbol ?? toUnit}
-          categoryLabel={uiCategory.label}
-        />
+        {internalCategoryId === "temperature" ? (
+          <TemperatureViz
+            value={parseUserNumber(leftText) ?? NaN}
+            fromUnit={fromUnit}
+            toUnit={toUnit}
+          />
+        ) : (
+          <PlaceholderViz
+            value={parseUserNumber(leftText) ?? NaN}
+            result={numericResult}
+            fromUnit={fromUnit}
+            fromSymbol={fromMeta?.symbol ?? fromUnit}
+            toUnit={toUnit}
+            toSymbol={toMeta?.symbol ?? toUnit}
+            categoryLabel={uiCategory.label}
+          />
+        )}
       </div>
     </div>
   );
