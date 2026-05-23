@@ -20,6 +20,7 @@ import {
 import { formatValue, parseUserNumber } from "@/lib/format";
 import type { QuickRefChip, UiCategory } from "@/lib/categories";
 import { VisualizationRouter } from "@/components/visualizations/VisualizationRouter";
+import { UnitComparison } from "@/components/UnitComparison";
 
 export type ConverterPanelHandle = {
   /** Programmatically apply a quick-reference chip. */
@@ -246,6 +247,12 @@ export const ConverterPanel = React.forwardRef<ConverterPanelHandle, Props>(func
           ariaLabel={`Value in ${toMeta?.label ?? toUnit}`}
         />
       </div>
+
+      <UnitComparison
+        categoryId={internalCategoryId}
+        fromUnit={fromUnit}
+        toUnit={toUnit}
+      />
 
       <div className="mt-2">
         <VisualizationRouter
